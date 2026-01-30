@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 45 85% 62%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 31%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 31%;
+    --accent: 45 85% 62%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 45 85% 62%;
+    --radius: 0.5rem;
+    
+    /* Custom CV Colors */
+    --cv-bg: #f5f5f5;
+    --cv-white: #ffffff;
+    --cv-black: #000000;
+    --cv-yellow: #f2c94c;
+    --cv-text-gray: #4f4f4f;
+    --cv-border-gray: #e0e0e0;
+    --cv-card-bg: #fafafa;
+    
+    /* Animation Easings */
+    --ease-dramatic: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-expo-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--cv-bg);
+    color: var(--cv-black);
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+@layer components {
+  /* Section Header Style */
+  .section-header {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--cv-black);
+    margin-bottom: 24px;
+  }
+  
+  /* Subsection Header */
+  .subsection-header {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cv-black);
+    margin-bottom: 12px;
+  }
+  
+  /* Role Badge */
+  .role-badge {
+    display: inline-block;
+    background-color: var(--cv-yellow);
+    color: var(--cv-black);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 20px;
+    position: relative;
+  }
+  
+  /* Skill Item */
+  .skill-item {
+    font-size: 14px;
+    color: var(--cv-text-gray);
+    padding: 6px 0;
+    transition: all 0.2s ease-out;
+    border-left: 0 solid var(--cv-yellow);
+    padding-left: 0;
+  }
+  
+  .skill-item:hover {
+    padding-left: 12px;
+    border-left-width: 3px;
+    background-color: rgba(242, 201, 76, 0.1);
+  }
+  
+  /* Timeline */
+  .timeline-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background-color: var(--cv-border-gray);
+  }
+  
+  .timeline-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    background-color: var(--cv-yellow);
+    height: 0%;
+    transition: height 0.8s var(--ease-expo-out);
+  }
+  
+  /* Project Card */
+  .project-card {
+    background-color: var(--cv-card-bg);
+    border: 1px solid var(--cv-border-gray);
+    border-radius: 8px;
+    padding: 24px;
+    transition: all 0.3s ease-out;
+    transform-style: preserve-3d;
+  }
+  
+  .project-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    border-color: var(--cv-yellow);
+  }
+  
+  /* Tech Tag */
+  .tech-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cv-text-gray);
+    background-color: var(--cv-white);
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--cv-border-gray);
+    margin: 4px 4px 4px 0;
+    transition: all 0.2s ease-out;
+  }
+  
+  .tech-tag:hover {
+    background-color: var(--cv-yellow);
+    border-color: var(--cv-yellow);
+    color: var(--cv-black);
+  }
+  
+  /* Interest Tag */
+  .interest-tag {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--cv-text-gray);
+    background-color: var(--cv-white);
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--cv-border-gray);
+    margin: 6px;
+    transition: all 0.2s ease-out;
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  .interest-tag:hover {
+    background-color: var(--cv-yellow);
+    border-color: var(--cv-yellow);
+    color: var(--cv-black);
+    transform: scale(1.05);
+  }
+  
+  /* Floating Animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  
+  /* Shimmer Effect */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(242, 201, 76, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 5s linear infinite;
+  }
+  
+  /* Pulse Animation */
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+  
+  .pulse {
+    animation: pulse 3s ease-in-out infinite;
+  }
+  
+  /* Border Draw Animation */
+  @keyframes borderDraw {
+    0% {
+      stroke-dashoffset: 1000;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  /* Letter Spacing Breathe */
+  @keyframes breathe {
+    0%, 100% {
+      letter-spacing: 4px;
+    }
+    50% {
+      letter-spacing: 4.5px;
+    }
+  }
+  
+  .breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  /* GPU Acceleration */
+  .gpu-accelerate {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  
+  /* Perspective Container */
+  .perspective-container {
+    perspective: 1000px;
+    perspective-origin: 50% 50%;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
